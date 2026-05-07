@@ -1,0 +1,32 @@
+.avif-render-wrapper {
+  padding: 16px;
+  text-align: center;
+  background: var(--bgColor-muted, #f6f8fa);
+  border-radius: 6px;
+  margin: 8px;
+}
+
+.avif-render-wrapper img {
+  max-width: 100%;
+  max-height: 600px;
+  border-radius: 6px;
+  border: 1px solid var(--borderColor-default, #d0d7de);
+}
+
+.avif-render-meta {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--fgColor-muted, #656d76);
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+.avif-render-error {
+  padding: 12px;
+  color: var(--fgColor-danger, #cf222e);
+  font-size: 13px;
+}
+
+[data-color-mode="dark"] .avif-render-wrapper,
+.dark .avif-render-wrapper {
+  background: var(--bgColor-muted, #161b22);
+}

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub AVIF Diff Renderer",
+  "version": "1.0.0",
+  "description": "Renders AVIF images inline in GitHub diff views instead of showing 'Binary file not shown'.",
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
