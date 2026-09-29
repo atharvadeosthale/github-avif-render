@@ -15,8 +15,10 @@ GitHub already previews PNG, JPEG, GIF, and WebP in diffs, but it does not previ
 A content script runs on every `github.com` page. For each diff block whose `data-file-type` is `.avif`, it:
 
 1. Finds the blob link inside the block (e.g. `/<owner>/<repo>/blob/<sha>/<path>`).
-2. Rewrites it to the corresponding `https://raw.githubusercontent.com/<owner>/<repo>/<sha>/<path>` URL.
+2. Rewrites it to the corresponding `https://github.com/<owner>/<repo>/raw/<sha>/<path>` URL.
 3. Replaces the "Binary file not shown" placeholder with an `<img>` element pointing at that raw URL. Chrome decodes AVIF natively, so the image renders inline.
+
+The `github.com/.../raw/...` URL matters for private repos. The request goes to github.com, so the browser sends your session cookie. GitHub then redirects to `raw.githubusercontent.com` with a short-lived `?token=`. Pointing straight at `raw.githubusercontent.com` fails for private repos because that domain never sees your github.com session.
 
 The script also re-runs on GitHub's soft navigation events (`turbo:load`, `pjax:end`, `soft-nav:end`) and watches the DOM via `MutationObserver`, so it works with the in-page navigation GitHub uses between PR pages.
 

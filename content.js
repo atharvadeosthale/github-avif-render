@@ -35,8 +35,14 @@ function buildPreview(rawUrl, path) {
   return wrapper;
 }
 
+// Point at github.com/<owner>/<repo>/raw/... rather than raw.githubusercontent.com.
+// The github.com URL is same-origin, so the browser sends the session cookie and
+// GitHub redirects to raw.githubusercontent.com with a short-lived ?token= for
+// private repos. Hitting raw.githubusercontent.com directly 404s for private repos
+// because it never sees the github.com session.
 function rawUrlFor(owner, repo, sha, path) {
-  return `https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${path}`;
+  const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+  return `https://github.com/${owner}/${repo}/raw/${sha}/${encodedPath}`;
 }
 
 function hasAvifExtension(path) {
@@ -53,7 +59,8 @@ function findRawUrlFromBlobLink(fileBlock) {
   const m = blobLink.href.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/);
   if (!m) return null;
   const [, owner, repo, sha, path] = m;
-  return rawUrlFor(owner, repo, sha, path);
+  // The href path is already URL-encoded, so decode it before rawUrlFor re-encodes it.
+  return rawUrlFor(owner, repo, sha, decodeURIComponent(path));
 }
 
 function renderClassic(fileBlock) {
