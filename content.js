@@ -3,8 +3,8 @@
 //
 // Supports both diff layouts GitHub currently ships:
 // 1. Classic /files view: <div class="file" data-file-type=".avif" data-path="...">
-// 2. New /changes (logged-in React) view: <div class="...PullRequestDiffsList-module__diffEntry...">
-//    with a "Binary file not shown." placeholder and a filename anchor inside.
+// 2. New /changes (logged-in React) view: <div class="...diffEntry..."> with a
+//    "Binary file not shown." placeholder and a filename anchor inside.
 
 const PROCESSED_FLAG = 'data-avif-rendered';
 const SUPPORTED_EXTENSIONS = ['.avif'];
@@ -132,14 +132,9 @@ function renderNewLayout(placeholder) {
   if (!placeholder || placeholder.hasAttribute(PROCESSED_FLAG)) return;
   if (!/^\s*Binary file not shown\.?\s*$/i.test(placeholder.textContent || '')) return;
 
-  // Walk up to the diff entry.
-  let entry = placeholder.parentElement;
-  while (
-    entry &&
-    !(entry.className?.toString?.() || '').includes('PullRequestDiffsList-module__diffEntry')
-  ) {
-    entry = entry.parentElement;
-  }
+  // Walk up to the diff entry. GitHub has shipped this class both as
+  // "PullRequestDiffsList-module__diffEntry..." and as a hashed "diffEntry__YLOXdm".
+  const entry = placeholder.closest('[class*="diffEntry"]');
   if (!entry) return;
 
   // The filename anchor inside the entry holds the full repo-relative path.
